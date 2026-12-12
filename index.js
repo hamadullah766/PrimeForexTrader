@@ -221,8 +221,19 @@ setInterval(() => {
 
 bot.catch(err => console.error("Bot error:", err));
 
-bot.launch().then(() => {
+bot.launch().then(async () => {
   console.log("GOLD PIPS HUNTER online.");
+
+  await bot.telegram.setMyCommands([
+    { command: "start", description: "Open main menu" },
+    { command: "help", description: "Help center" },
+    { command: "unlock", description: "Unlock admin panel" },
+    { command: "setpromo", description: "Set promotion message" },
+    { command: "promostart", description: "Start promotions" },
+    { command: "promostop", description: "Stop promotions" },
+    { command: "stats", description: "Promotion statistics" }
+  ]);
+
   if (data.active && Date.now() >= data.nextRun) sendPromotions();
 });
 
