@@ -84,22 +84,22 @@ const pages = {
   ABOUT: {
     title: "👑 ABOUT GOLD PIPS HUNTER",
     body:
-      "Welcome to <b>GOLD PIPS HUNTER</b>!\\n\\n" +
-      "✨ Your hub for gold-market updates and educational content.\\n\\n" +
-      "📊 Market information\\n" +
-      "📚 Trading education\\n" +
-      "📡 Official channel updates\\n\\n" +
+      "Welcome to <b>GOLD PIPS HUNTER</b>!\n\n" +
+      "✨ Your hub for gold-market updates and educational content.\n\n" +
+      "📊 Market information\n" +
+      "📚 Trading education\n" +
+      "📡 Official channel updates\n\n" +
       "⚠️ Information is educational only. Trading involves risk and no profit is guaranteed."
   },
   HELP: {
     title: "📚 GPH HELP CENTER",
     body:
-      "Welcome to the help center!\\n\\n" +
-      "🏠 /start — Main menu\\n" +
-      "📚 /help — Help center\\n" +
-      "👑 /about — About GPH\\n" +
-      "🆔 /id — Your Telegram ID\\n" +
-      "💬 /support — Contact support\\n\\n" +
+      "Welcome to the help center!\n\n" +
+      "🏠 /start — Main menu\n" +
+      "📚 /help — Help center\n" +
+      "👑 /about — About GPH\n" +
+      "🆔 /id — Your Telegram ID\n" +
+      "💬 /support — Contact support\n\n" +
       "Select a button below for assistance."
   },
   PRIVACY: {
@@ -116,15 +116,15 @@ async function showHome(ctx, edit = false) {
   const name = escapeHtml(ctx.from?.first_name || "Trader");
 
   const message =
-    "✦ <b>GOLD PIPS HUNTER</b> ✦\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
-    "👋 <b>Welcome, " + name + "!</b>\\n\\n" +
-    "✨ Welcome to your GPH control center.\\n\\n" +
-    "📊 Market updates\\n" +
-    "📚 Educational insights\\n" +
-    "🌐 Official information\\n\\n" +
-    "🟢 <b>BOT STATUS: ONLINE</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n" +
+    "✦ <b>GOLD PIPS HUNTER</b> ✦\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "👋 <b>Welcome, " + name + "!</b>\n\n" +
+    "✨ Welcome to your GPH control center.\n\n" +
+    "📊 Market updates\n" +
+    "📚 Educational insights\n" +
+    "🌐 Official information\n\n" +
+    "🟢 <b>BOT STATUS: ONLINE</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n" +
     "<i>Select an option below to explore.</i>";
 
   if (edit) {
@@ -160,8 +160,8 @@ async function showPage(ctx, key) {
   rows.push([Markup.button.callback("⬅️ MAIN MENU", "PAGE:HOME")]);
 
   return ctx.editMessageText(
-    "<b>" + page.title + "</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
+    "<b>" + page.title + "</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
     page.body,
     {
       parse_mode: "HTML",
@@ -187,8 +187,8 @@ async function showPageAsMessage(ctx, key) {
   rows.push([Markup.button.callback("⬅️ MAIN MENU", "PAGE:HOME")]);
 
   return ctx.reply(
-    "<b>" + page.title + "</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
+    "<b>" + page.title + "</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
     page.body,
     {
       parse_mode: "HTML",
@@ -205,7 +205,7 @@ bot.command("privacy", ctx => showPageAsMessage(ctx, "PRIVACY"));
 bot.command("terms", ctx => showPageAsMessage(ctx, "TERMS"));
 
 bot.command("support", ctx => ctx.reply(
-  "💬 <b>GPH SUPPORT</b>\\n\\nNeed assistance? Contact our support team.",
+  "💬 <b>GPH SUPPORT</b>\n\nNeed assistance? Contact our support team.",
   {
     parse_mode: "HTML",
     ...Markup.inlineKeyboard([
@@ -227,7 +227,7 @@ bot.action(/^PAGE:(.+)$/, async ctx => {
 });
 
 bot.command("id", ctx => ctx.reply(
-  "🆔 <b>YOUR TELEGRAM ID</b>\\n\\n<code>" +
+  "🆔 <b>YOUR TELEGRAM ID</b>\n\n<code>" +
   ctx.from.id +
   "</code>",
   { parse_mode: "HTML" }
@@ -253,8 +253,8 @@ bot.command("unlock", async ctx => {
   );
 
   return ctx.reply(
-    "👑 <b>ADMIN ACCESS GRANTED</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
+    "👑 <b>ADMIN ACCESS GRANTED</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
     "🟢 Admin session active for 12 hours.",
     {
       parse_mode: "HTML",
@@ -274,11 +274,11 @@ bot.action("ADMIN:HELP", async ctx => {
   }
 
   return ctx.reply(
-    "👑 <b>ADMIN COMMAND CENTER</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
-    "/setpromo Your message — Set promotion\\n" +
-    "/promostart — Start scheduled promotions\\n" +
-    "/promostop — Stop promotions\\n" +
+    "👑 <b>ADMIN COMMAND CENTER</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "/setpromo Your message — Set promotion\n" +
+    "/promostart — Start scheduled promotions\n" +
+    "/promostop — Stop promotions\n" +
     "/stats — Campaign report",
     { parse_mode: "HTML" }
   );
@@ -335,7 +335,7 @@ bot.command("promostart", async ctx => {
   save();
 
   return ctx.reply(
-    "🚀 <b>Scheduled promotions started!</b>\\n\\nNext delivery will begin shortly.",
+    "🚀 <b>Scheduled promotions started!</b>\n\nNext delivery will begin shortly.",
     { parse_mode: "HTML" }
   );
 });
@@ -355,14 +355,14 @@ bot.command("promostop", ctx => {
 
 function sendStats(ctx) {
   return ctx.reply(
-    "📊 <b>GPH CAMPAIGN REPORT</b>\\n" +
-    "━━━━━━━━━━━━━━━━━━━━\\n\\n" +
+    "📊 <b>GPH CAMPAIGN REPORT</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
     "📍 Approved destinations: <b>" +
     Object.keys(data.chats).length +
-    "</b>\\n" +
+    "</b>\n" +
     "⚙️ Status: <b>" +
     (data.active ? "RUNNING 🟢" : "STOPPED ⚪") +
-    "</b>\\n" +
+    "</b>\n" +
     "📝 Message set: <b>" +
     (data.message ? "YES" : "NO") +
     "</b>",
@@ -402,7 +402,7 @@ bot.command("joinpromo", async ctx => {
     save();
 
     return ctx.reply(
-      "✅ <b>GROUP REGISTERED</b>\\n\\nThis group has opted in to GPH promotions. Use /leavepromo to opt out.",
+      "✅ <b>GROUP REGISTERED</b>\n\nThis group has opted in to GPH promotions. Use /leavepromo to opt out.",
       { parse_mode: "HTML" }
     );
   } catch {
