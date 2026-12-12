@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7ef">
+<title>GOLD PIPS HUNTER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--cream:#f5f7ef;--mint:#e4f1e5;--green:#176b49;--ink:#111811;--muted:#59665d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,"Trebuchet MS",Arial,sans-serif;background:radial-gradient(ellipse at 8% 4%,#80be8f40,transparent 35%),radial-gradient(ellipse at 95% 28%,#b0dab840,transparent 35%),linear-gradient(145deg,#fbfcf6,#f0f5eb 52%,#e8f1e7)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#176b4912 1px,transparent 1px),linear-gradient(90deg,#176b4912 1px,transparent 1px);background-size:42px 42px}
+.wrap{width:min(760px,calc(100% - 28px));margin:auto}
+.glass{border:1px solid #ffffff;border-radius:24px;background:linear-gradient(145deg,#fffffce8,#e2f2e5ba);box-shadow:0 14px 36px #245b5717,inset 0 1px 0 white;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+header{margin:13px auto 0;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#fff,#dcefe0);border:1px solid #36855238;display:grid;place-items:center;overflow:hidden;color:var(--green);font-weight:1000}.logo img{width:100%;height:100%;object-fit:contain}
+.brand b{font-size:10px;letter-spacing:.7px}.brand small{display:block;margin-top:4px;color:var(--green);font-size:7px;letter-spacing:1.5px;font-weight:900}
+.pill,.chip{padding:8px 11px;border-radius:30px;background:linear-gradient(135deg,#fff,#e6f3e8);border:1px solid #287d4b33;color:var(--green);font-size:8px;font-weight:950;letter-spacing:.8px}
+main{padding:18px 0 25px}.hero{padding:27px 23px}.kicker{font-size:9px;color:var(--green);font-weight:1000;letter-spacing:2.5px}
+h1{font-size:clamp(38px,10vw,57px);line-height:1;margin:14px 0 11px;letter-spacing:-2px}h1 span{background:linear-gradient(110deg,#176b49,#49a477 55%,#80b98c);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro{font-size:13px;line-height:1.8;color:var(--muted);font-weight:600}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{background:#e1f1e3cc}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:23px 3px 11px}.heading b{font-size:13px}.heading small{font-size:9px;color:#72917a;font-weight:900;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{min-height:128px;padding:16px 14px;text-align:left;border:1px solid white;border-radius:20px;background:linear-gradient(145deg,#fffffce8,#e2f2e5bf);box-shadow:0 9px 24px #245b5712,inset 0 1px 0 white;color:var(--ink);cursor:pointer}
+.tile:active{transform:scale(.98)}.ico{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fff,#dcefe0);border:1px solid #317f4a2b;color:var(--green);font-size:18px;margin-bottom:12px}
+.tile b{display:block;font-size:13px}.tile small{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
+.status{margin-top:13px;padding:15px 17px;display:flex;align-items:center;gap:10px}.dot{width:9px;height:9px;border-radius:50%;background:#38a56c;box-shadow:0 0 0 5px #38a56c20}.status b{font-size:11px}.status small{margin-left:auto;color:#72917a;font-size:9px;font-weight:800}
+.page{display:none;padding:22px;margin-top:14px}.page.active{display:block}.page h2{font-size:22px;margin:0 0 9px}.page p{color:var(--muted);font-size:13px;line-height:1.8}
+.back{margin-top:10px;padding:11px 15px;border:1px solid #317f4a33;border-radius:13px;background:linear-gradient(135deg,#fff,#e6f3e8);color:var(--green);font-size:11px;font-weight:950}
+footer{text-align:center;padding:22px 10px;color:#718078;font-size:9px;font-weight:800;letter-spacing:.8px}
+.line{width:55px;height:3px;border-radius:9px;margin:12px auto;background:linear-gradient(90deg,#b8dfbf,#176b49,#b8dfbf)}
+@media(max-width:360px){.grid{gap:8px}.tile{padding:14px 11px}}
+</style>
+</head>
+<body>
+<header class="glass wrap">
+ <div class="brand">
+  <div class="logo">GPH<img src="https://i.ibb.co/6Vqvtr9/ebe40054-43b6-435e-b028-5f66c3e931c7-1.webp" onerror="this.style.display='none'" alt="GPH"></div>
+  <div><b>𝗚𝗢𝗟𝗗 𝗣𝗜𝗣𝗦 𝗛𝗨𝗡𝗧𝗘𝗥</b><small>GOLD · MARKETS · COMMUNITY</small></div>
+ </div>
+ <span class="pill">● GPH APP</span>
+</header>
+<main class="wrap">
+ <section class="glass hero">
+  <div class="kicker">XAUUSD / GPH ECOSYSTEM</div>
+  <h1>Welcome to<br><span>GPH.</span></h1>
+  <p class="intro">Your Gold Pips Hunter information and learning center. Explore our resources and official community.</p>
+  <div class="chips"><span class="chip">GPH COMMUNITY</span><span class="chip">EDUCATIONAL CONTENT</span></div>
+ </section>
+ <div class="heading"><b>Explore GPH</b><small>QUICK ACCESS</small></div>
+ <section class="grid">
+  <button class="tile" data-page="market"><span class="ico">◈</span><b>Market Info</b><small>General gold-market information</small></button>
+  <button class="tile" data-page="learn"><span class="ico">▤</span><b>Learning Center</b><small>Trading concepts and education</small></button>
+  <button class="tile" data-page="about"><span class="ico">✦</span><b>About GPH</b><small>Learn about our community</small></button>
+  <button class="tile" data-page="support"><span class="ico">✉</span><b>Support</b><small>Contact the support team</small></button>
+  <button class="tile" data-link="https://hamadd7.github.io/GoldPipsHunter/privacy.html"><span class="ico">◇</span><b>Privacy Center</b><small>Read our privacy policy</small></button>
+  <button class="tile" data-link="https://hamadd7.github.io/GoldPipsHunter/terms.html"><span class="ico">▣</span><b>Terms & Conditions</b><small>Read service terms</small></button>
+  <button class="tile" data-link="https://t.me/GoldPipsHunter009"><span class="ico">➤</span><b>Official Channel</b><small>Visit GPH on Telegram</small></button>
+ </section>
+ <section class="glass status"><span class="dot"></span><b>GPH Mini App is ready</b><small>WELCOME</small></section>
+ <section class="glass page" id="page-market"><h2>Market Information</h2><p>General market information and educational context. Market prices can move quickly and information may be delayed. Nothing here is a personal recommendation or promise of results.</p><button class="back" data-back>← Back to Home</button></section>
+ <section class="glass page" id="page-learn"><h2>Learning Center</h2><p>Explore market terminology, chart reading, risk awareness and responsible decision-making. Content is educational only.</p><button class="back" data-back>← Back to Home</button></section>
+ <section class="glass page" id="page-about"><h2>About GOLD PIPS HUNTER</h2><p>GPH is a community for gold-market information and educational content. We do not guarantee profits or specific market outcomes.</p><button class="back" data-back>← Back to Home</button></section>
+ <section class="glass page" id="page-support"><h2>GPH Support</h2><p>Need help with the Mini App or bot? Contact the GPH support team.</p><button class="back" id="support-link">Contact Support ↗</button><button class="back" data-back>← Back to Home</button></section>
+ <footer>GOLD PIPS HUNTER · GPH ECOSYSTEM<div class="line"></div></footer>
+</main>
+<script>
+(function(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f5f7ef');tg.setBackgroundColor('#f5f7ef')}catch(e){}}
+ const pages=[...document.querySelectorAll('.page')];
+ function show(id){
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+  document.querySelector('.grid').style.display=id?'none':'grid';
+  document.querySelector('.heading').style.display=id?'none':'flex';
+  if(id)document.getElementById('page-'+id).scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+ document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('')));
+ document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',()=>{
+  const url=b.dataset.link;
+  if(tg&&url.includes('t.me/'))tg.openTelegramLink(url);
+  else if(tg)tg.openLink(url);else window.open(url,'_blank','noopener');
+ }));
+ document.getElementById('support-link').addEventListener('click',()=>{if(tg)tg.openTelegramLink('https://t.me/Primee_Fx7');else window.open('https://t.me/Primee_Fx7','_blank','noopener')});
+})();
+</script>
+</body>
+</html>
