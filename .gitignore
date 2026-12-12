@@ -1,3 +1,5 @@
 node_modules/
 .env
 *.log
+.admin-key
+promo-data.json

@@ -1,225 +1,229 @@
 const { Telegraf, Markup } = require("telegraf");
+const fs = require("fs");
 
 const token = process.env.BOT_TOKEN;
-if (!token) {
-  console.error("BOT_TOKEN is missing!");
+const ADMIN_ID = String(process.env.ADMIN_ID || "");
+const ADMIN_KEY = process.env.ADMIN_KEY;
+
+if (!token || !ADMIN_ID || !ADMIN_KEY) {
+  console.error("Missing BOT_TOKEN, ADMIN_ID or ADMIN_KEY");
   process.exit(1);
 }
 
 const bot = new Telegraf(token);
+const FILE = "./promo-data.json";
 
-const PRIVACY = "https://hamadd7.github.io/GoldPipsHunter/privacy.html";
-const TERMS = "https://hamadd7.github.io/GoldPipsHunter/terms.html";
-const SUPPORT = "https://t.me/Primee_Fx7";
-
-const mainMenu = Markup.inlineKeyboard([
-  [
-    Markup.button.callback("👑 ABOUT GPH", "ABOUT"),
-    Markup.button.callback("📖 HELP CENTER", "HELP")
-  ],
-  [
-    Markup.button.callback("🔒 PRIVACY", "PRIVACY"),
-    Markup.button.callback("📜 TERMS", "TERMS")
-  ],
-  [Markup.button.url("💬 CONTACT SUPPORT", SUPPORT)]
-]);
-
-const backButton = Markup.inlineKeyboard([
-  [Markup.button.callback("⬅️ BACK TO MAIN MENU", "HOME")]
-]);
-
-const welcome = `
-<b>━━━━━━━━━━━━━━━━━━━━</b>
-       <b>🏆 GOLD PIPS HUNTER</b>
-          <b>G P H  •  OFFICIAL BOT</b>
-<b>━━━━━━━━━━━━━━━━━━━━</b>
-
-Welcome to <b>Gold Pips Hunter!</b>
-
-Your gateway to the official GPH bot experience.
-
-✨ <b>Explore our menu</b>
-📚 Learn about the bot
-🛡️ Read our policies
-💬 Get official support
-
-<i>Select an option below to continue.</i>
-
-<b>━━━━━━━━━━━━━━━━━━━━</b>
-`;
-
-const pages = {
-  ABOUT: `
-<b>👑 ABOUT GOLD PIPS HUNTER</b>
-━━━━━━━━━━━━━━━━━━━━
-
-<b>GPH — Gold Pips Hunter</b>
-
-An official community bot designed to provide easy access to GPH information, help and support.
-
-<b>Our focus:</b>
-◆ Simple navigation
-◆ Helpful information
-◆ Community support
-
-<i>Trading involves risk. No profit is guaranteed.</i>
-`,
-  HELP: `
-<b>📖 GPH HELP CENTER</b>
-━━━━━━━━━━━━━━━━━━━━
-
-Choose a command to use:
-
-<code>/start</code> — Open the main menu
-<code>/hello</code> — Welcome message
-<code>/help</code> — Help center
-<code>/about</code> — About GPH
-<code>/privacy</code> — Privacy policy
-<code>/terms</code> — Terms & conditions
-<code>/support</code> — Contact support
-
-<i>Tap a button below to return to the menu.</i>
-`,
-  PRIVACY: `
-<b>🔒 PRIVACY POLICY</b>
-━━━━━━━━━━━━━━━━━━━━
-
-Your privacy matters.
-
-Read the official GPH Privacy Policy using the button below.
-`,
-  TERMS: `
-<b>📜 TERMS & CONDITIONS</b>
-━━━━━━━━━━━━━━━━━━━━
-
-Please review the official terms before using GPH services.
-`
-};
-
-async function showHome(ctx) {
-  await ctx.reply(welcome, {
-    parse_mode: "HTML",
-    ...mainMenu
-  });
+function load() {
+  try {
+    return JSON.parse(fs.readFileSync(FILE, "utf8"));
+  } catch {
+    return { chats: {}, message: "", active: false, nextRun: 0 };
+  }
 }
 
-async function showPage(ctx, page) {
-  await ctx.answerCbQuery();
-  await ctx.editMessageText(page, {
-    parse_mode: "HTML",
-    ...backButton
-  });
+let data = load();
+const unlocked = new Map();
+
+function save() {
+  fs.writeFileSync(FILE, JSON.stringify(data, null, 2));
 }
 
-bot.start(showHome);
-bot.command("hello", showHome);
+function isOwner(ctx) {
+  return ctx.from && String(ctx.from.id) === ADMIN_ID;
+}
 
-bot.command("help", async (ctx) => {
-  await ctx.reply(pages.HELP, {
-    parse_mode: "HTML",
-    ...backButton
-  });
-});
+function isUnlocked(ctx) {
+  return isOwner(ctx) &&
+    (unlocked.get(String(ctx.from.id)) || 0) > Date.now();
+}
 
-bot.command("about", async (ctx) => {
-  await ctx.reply(pages.ABOUT, {
-    parse_mode: "HTML",
-    ...backButton
-  });
-});
+function privateOnly(ctx) {
+  return ctx.chat && ctx.chat.type === "private";
+}
 
-bot.command("privacy", async (ctx) => {
-  await ctx.reply(pages.PRIVACY, {
-    parse_mode: "HTML",
-    ...Markup.inlineKeyboard([
-      [Markup.button.url("🔐 READ PRIVACY POLICY", PRIVACY)],
-      [Markup.button.callback("⬅️ BACK TO MENU", "HOME")]
-    ])
-  });
-});
-
-bot.command("terms", async (ctx) => {
-  await ctx.reply(pages.TERMS, {
-    parse_mode: "HTML",
-    ...Markup.inlineKeyboard([
-      [Markup.button.url("📜 READ TERMS", TERMS)],
-      [Markup.button.callback("⬅️ BACK TO MENU", "HOME")]
-    ])
-  });
-});
-
-bot.command("support", async (ctx) => {
+bot.start(async ctx => {
   await ctx.reply(
-    "<b>💬 GPH OFFICIAL SUPPORT</b>\n━━━━━━━━━━━━━━━━━━━━\n\nNeed help? Contact our support team using the button below.",
+    "<b>🏆 GOLD PIPS HUNTER</b>\n" +
+    "━━━━━━━━━━━━━━━━━━\n" +
+    "Welcome to the official GPH bot.\n\n" +
+    "Explore the menu below.",
     {
       parse_mode: "HTML",
       ...Markup.inlineKeyboard([
-        [Markup.button.url("✉️ CONTACT SUPPORT", SUPPORT)],
-        [Markup.button.callback("⬅️ BACK TO MENU", "HOME")]
+        [Markup.button.callback("👑 ABOUT", "ABOUT"),
+         Markup.button.callback("📖 HELP", "HELP")],
+        [Markup.button.url("🔒 PRIVACY", "https://hamadd7.github.io/GoldPipsHunter/privacy.html"),
+         Markup.button.url("📜 TERMS", "https://hamadd7.github.io/GoldPipsHunter/terms.html")],
+        [Markup.button.url("💬 SUPPORT", "https://t.me/Primee_Fx7")]
       ])
     }
   );
 });
 
-bot.action("HOME", async (ctx) => {
+bot.action("ABOUT", ctx => ctx.answerCbQuery("GOLD PIPS HUNTER"));
+bot.action("HELP", async ctx => {
   await ctx.answerCbQuery();
-  await ctx.editMessageText(welcome, {
-    parse_mode: "HTML",
-    ...mainMenu
-  });
-});
-
-bot.action("ABOUT", (ctx) => showPage(ctx, pages.ABOUT));
-bot.action("HELP", (ctx) => showPage(ctx, pages.HELP));
-
-bot.action("PRIVACY", async (ctx) => {
-  await ctx.answerCbQuery();
-  await ctx.editMessageText(pages.PRIVACY, {
-    parse_mode: "HTML",
-    ...Markup.inlineKeyboard([
-      [Markup.button.url("🔐 READ PRIVACY POLICY", PRIVACY)],
-      [Markup.button.callback("⬅️ BACK TO MENU", "HOME")]
-    ])
-  });
-});
-
-bot.action("TERMS", async (ctx) => {
-  await ctx.answerCbQuery();
-  await ctx.editMessageText(pages.TERMS, {
-    parse_mode: "HTML",
-    ...Markup.inlineKeyboard([
-      [Markup.button.url("📜 READ TERMS", TERMS)],
-      [Markup.button.callback("⬅️ BACK TO MENU", "HOME")]
-    ])
-  });
-});
-
-bot.on("text", async (ctx) => {
   await ctx.reply(
-    "✨ <b>Welcome to GPH!</b>\n\nUse the button below to open your menu.",
-    {
-      parse_mode: "HTML",
-      ...Markup.inlineKeyboard([
-        [Markup.button.callback("🏆 OPEN MAIN MENU", "HOME")]
-      ])
-    }
+    "<b>📖 GPH HELP CENTER</b>\n\n/start — Main menu\n/help — Help\n/about — About GPH\n/support — Support",
+    { parse_mode: "HTML" }
   );
 });
 
-bot.catch((err) => console.error("Bot error:", err));
+bot.command("help", ctx => ctx.reply(
+  "<b>📖 HELP CENTER</b>\n\n/unlock — Admin access\n/setpromo — Set promotion text\n/promostart — Start scheduled promotions\n/promostop — Stop promotions\n/stats — Promotion statistics",
+  { parse_mode: "HTML" }
+));
 
-bot.launch().then(async () => {
-  console.log("GOLD PIPS HUNTER is online!");
+bot.command("id", ctx => ctx.reply(
+  `Your Telegram ID: <code>${ctx.from.id}</code>`,
+  { parse_mode: "HTML" }
+));
 
-  await bot.telegram.setMyCommands([
-    { command: "start", description: "Open main menu" },
-    { command: "hello", description: "Welcome to GPH" },
-    { command: "help", description: "Open help center" },
-    { command: "about", description: "About GPH" },
-    { command: "privacy", description: "Privacy policy" },
-    { command: "terms", description: "Terms and conditions" },
-    { command: "support", description: "Contact support" }
-  ]);
+bot.command("unlock", async ctx => {
+  if (!privateOnly(ctx) || !isOwner(ctx)) return;
+  const key = ctx.message.text.replace(/^\/unlock(?:@\w+)?\s*/, "").trim();
+
+  if (!key || key !== ADMIN_KEY) {
+    return ctx.reply("❌ Invalid Master Key.");
+  }
+
+  unlocked.set(String(ctx.from.id), Date.now() + 12 * 60 * 60 * 1000);
+  return ctx.reply("👑 <b>Admin access unlocked for 12 hours.</b>", {
+    parse_mode: "HTML"
+  });
+});
+
+bot.command("setpromo", async ctx => {
+  if (!privateOnly(ctx) || !isUnlocked(ctx)) return ctx.reply("🔒 Unlock admin access first.");
+  const message = ctx.message.text.replace(/^\/setpromo(?:@\w+)?\s*/, "").trim();
+  if (!message) return ctx.reply("Usage: /setpromo Your promotional message");
+
+  data.message = message;
+  save();
+  ctx.reply("✅ Promotion message saved.");
+});
+
+bot.command("promostart", async ctx => {
+  if (!privateOnly(ctx) || !isUnlocked(ctx)) return ctx.reply("🔒 Unlock admin access first.");
+  if (!data.message) return ctx.reply("Set a message first using /setpromo.");
+  if (!Object.keys(data.chats).length) return ctx.reply("No approved destinations yet. Add the bot and use /joinpromo there.");
+
+  data.active = true;
+  data.nextRun = 0;
+  save();
+  ctx.reply("🚀 Scheduled promotions started. Next delivery will begin shortly.");
+});
+
+bot.command("promostop", ctx => {
+  if (!privateOnly(ctx) || !isUnlocked(ctx)) return ctx.reply("🔒 Unlock admin access first.");
+  data.active = false;
+  save();
+  ctx.reply("⏸️ Promotions stopped.");
+});
+
+bot.command("stats", ctx => {
+  if (!privateOnly(ctx) || !isUnlocked(ctx)) return ctx.reply("🔒 Unlock admin access first.");
+  ctx.reply(
+    `📊 <b>GPH PROMOTION REPORT</b>\n\nApproved destinations: ${Object.keys(data.chats).length}\nStatus: ${data.active ? "RUNNING" : "STOPPED"}\nMessage set: ${data.message ? "YES" : "NO"}`,
+    { parse_mode: "HTML" }
+  );
+});
+
+// Group registration: a group administrator must opt in.
+bot.command("joinpromo", async ctx => {
+  if (!["group", "supergroup"].includes(ctx.chat.type)) {
+    return ctx.reply("Use /joinpromo inside your group.");
+  }
+
+  try {
+    const member = await ctx.telegram.getChatMember(ctx.chat.id, ctx.from.id);
+    if (!["creator", "administrator"].includes(member.status)) {
+      return ctx.reply("Only group admins can register this group.");
+    }
+
+    data.chats[String(ctx.chat.id)] = {
+      title: ctx.chat.title || "Group",
+      type: ctx.chat.type
+    };
+    save();
+    ctx.reply("✅ This group has opted in to GPH promotions. Use /leavepromo to opt out.");
+  } catch {
+    ctx.reply("Could not verify admin permission. Please try again.");
+  }
+});
+
+bot.command("leavepromo", async ctx => {
+  if (!["group", "supergroup"].includes(ctx.chat.type)) return;
+  try {
+    const member = await ctx.telegram.getChatMember(ctx.chat.id, ctx.from.id);
+    if (!["creator", "administrator"].includes(member.status)) {
+      return ctx.reply("Only group admins can remove this group.");
+    }
+    delete data.chats[String(ctx.chat.id)];
+    save();
+    ctx.reply("This group has been removed from GPH promotions.");
+  } catch {
+    ctx.reply("Could not verify admin permission.");
+  }
+});
+
+// Channel registration: bot must be an admin with posting permission.
+// The /joinpromo channel post must be published by a channel admin.
+bot.on("channel_post", async ctx => {
+  const post = ctx.channelPost;
+  if (!post.text || !/^\/joinpromo(?:@\w+)?\s*$/.test(post.text)) return;
+
+  try {
+    const me = await ctx.telegram.getMe();
+    const member = await ctx.telegram.getChatMember(ctx.chat.id, me.id);
+    if (member.status !== "administrator" || !member.can_post_messages) {
+      console.log("Channel registration rejected: bot lacks posting permission.");
+      return;
+    }
+    data.chats[String(ctx.chat.id)] = {
+      title: ctx.chat.title || "Channel",
+      type: "channel"
+    };
+    save();
+    console.log("Channel opted in:", ctx.chat.id);
+  } catch (err) {
+    console.error("Channel registration error:", err.message);
+  }
+});
+
+let sending = false;
+
+async function sendPromotions() {
+  if (!data.active || !data.message || sending) return;
+  sending = true;
+
+  for (const id of Object.keys(data.chats)) {
+    if (!data.active) break;
+    try {
+      await bot.telegram.sendMessage(id, data.message);
+      console.log("Promotion delivered:", id);
+    } catch (err) {
+      console.error("Delivery failed:", id, err.message);
+    }
+    await new Promise(resolve => setTimeout(resolve, 1200));
+  }
+
+  if (data.active) {
+    data.nextRun = Date.now() + 24 * 60 * 60 * 1000;
+    save();
+  }
+  sending = false;
+}
+
+setInterval(() => {
+  if (data.active && Date.now() >= data.nextRun) sendPromotions();
+}, 30000);
+
+bot.catch(err => console.error("Bot error:", err));
+
+bot.launch().then(() => {
+  console.log("GOLD PIPS HUNTER online.");
+  if (data.active && Date.now() >= data.nextRun) sendPromotions();
 });
 
 process.once("SIGINT", () => bot.stop("SIGINT"));
